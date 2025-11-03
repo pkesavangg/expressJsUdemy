@@ -1,1 +1,20 @@
-[{"id":1,"fortune":"You will have a pleasant surprise","lucky_number":7,"spirit_animal":"red panda"}]
+[
+  {
+    "id": 1,
+    "fortune": "You will have a pleasant surprise",
+    "lucky_number": 7,
+    "spirit_animal": "red panda"
+  },
+  {
+    "id": 2,
+    "fortune": "A journey of a thousand miles begins with a single step",
+    "lucky_number": 3,
+    "spirit_animal": "tiger"
+  },
+  {
+    "id": 3,
+    "fortune": "Great things never come from comfort zones",
+    "lucky_number": 9,
+    "spirit_animal": "eagle"
+  }
+]

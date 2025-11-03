@@ -1,11 +1,9 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const fortunesPath = path.join(__dirname, 'data', 'fortunes.json');
 const app = express();
-const fortunes = require('./data/fortunes');
 
 app.get('/', (req, res) => {
     res.send('Hello World');
@@ -20,8 +18,9 @@ app.get('/fortunes', (req, res) => {
 });
 
 app.get('/fortunes/random', (req, res) => {
-    const randomIndex = Math.floor(Math.random() * readFortunesFromFile().length);
-    res.json(fortunes[randomIndex]);
+    const fortuneData = readFortunesFromFile();
+    const randomIndex = Math.floor(Math.random() * fortuneData.length);
+    res.json(fortuneData[randomIndex]);
 });
 
 app.get('/fortunes/:id', (req, res) => {
@@ -38,54 +37,55 @@ app.post('/fortunes', (req, res) => {
     // a JSON object
     
     const { fortune, lucky_number, spirit_animal } = req.body;
+    const fortuneData = readFortunesFromFile();
+    const maxId = fortuneData.length > 0 ? Math.max(...fortuneData.map(f => f.id)) : 0;
     const newFortune = {
-        id: fortunes.length + 1,
+        id: maxId + 1,
         fortune,
         lucky_number,
         spirit_animal
     };
-    const fortuneData =  readFortunesFromFile()
     fortuneData.push(newFortune);
-    saveFortunesToFile(fortuneData)
+    saveFortunesToFile(fortuneData);
     res.json(newFortune);
 });
 
 // Update a fortune
 app.put('/fortunes/:id', (req, res) => {
     const { fortune, lucky_number, spirit_animal } = req.body;
-    const fortuneData =  readFortunesFromFile()
-    const updatedFortune = fortuneData.find(fortune => fortune.id === parseInt(req.params.id));
+    const fortuneData = readFortunesFromFile();
+    const updatedFortune = fortuneData.find(f => f.id === parseInt(req.params.id));
     if (!updatedFortune) {
         return res.status(404).json({ error: 'Fortune not found' });
     }
     updatedFortune.fortune = fortune;
     updatedFortune.lucky_number = lucky_number;
     updatedFortune.spirit_animal = spirit_animal;
-    saveFortunesToFile(fortuneData)
+    saveFortunesToFile(fortuneData);
     res.json(updatedFortune);
 });
 
 // Delete a fortune
 app.delete('/fortunes/:id', (req, res) => {
-    const fortuneData = readFortunesFromFile()
-    const fortune = fortuneData.find(fortune => fortune.id === parseInt(req.params.id));
+    const fortuneData = readFortunesFromFile();
+    const fortune = fortuneData.find(f => f.id === parseInt(req.params.id));
     if (!fortune) {
         return res.status(404).json({ error: 'Fortune not found' });
     }
-    const updatedFortune = fortuneData.filter(fortune => fortune.id !== parseInt(req.params.id));
-    saveFortunesToFile(updatedFortune)
+    const updatedFortune = fortuneData.filter(f => f.id !== parseInt(req.params.id));
+    saveFortunesToFile(updatedFortune);
     res.json({ message: 'Fortune deleted successfully' });
 });
 
 
 // Common Function to save fortunes to file
 const saveFortunesToFile = (fortunes) => {
-    fs.writeFile(fortunesPath, JSON.stringify(fortunes), (err) => {
-        if (err) {
-            console.error(err);
-            return res.status(500).json({ error: 'Failed to save fortunes' });
-        }
-    });
+    try {
+        fs.writeFileSync(fortunesPath, JSON.stringify(fortunes, null, 2));
+    } catch (err) {
+        console.error('Error saving fortunes file:', err);
+        throw err;
+    }
 };
 
 // Common Function to read fortunes from file
