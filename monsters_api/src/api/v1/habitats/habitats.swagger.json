@@ -1,0 +1,315 @@
+{
+	"openapi": "3.0.0",
+	"info": {
+		"description": "This is a Habitats API Documentation.",
+		"version": "1.0.0",
+		"title": "Monsters API - Habitats",
+		"termsOfService": "http://swagger.io/terms/",
+		"contact": {
+			"email": "info@example.com"
+		},
+		"license": {
+			"name": "Apache 2.0",
+			"url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+		}
+	},
+	"servers": [
+		{
+			"url": "/v1/habitats"
+		}
+	],
+	"tags": [
+		{
+			"name": "habitats",
+			"description": "Operations about habitats"
+		}
+	],
+	"paths": {
+		"/": {
+			"get": {
+				"tags": ["habitats"],
+				"summary": "Get all habitats",
+				"description": "Retrieves a list of all habitats",
+				"operationId": "getAllHabitats",
+				"responses": {
+					"200": {
+						"description": "List of habitats",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/Habitat"
+									}
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			},
+			"post": {
+				"tags": ["habitats"],
+				"summary": "Create a new habitat",
+				"description": "Creates a new habitat",
+				"operationId": "createHabitat",
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/HabitatCreate"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Habitat created successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Habitat"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Invalid input",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/{id}": {
+			"get": {
+				"tags": ["habitats"],
+				"summary": "Get habitat by ID",
+				"description": "Retrieves a single habitat by ID",
+				"operationId": "getHabitatById",
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Habitat details",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Habitat"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Habitat not found"
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			},
+			"put": {
+				"tags": ["habitats"],
+				"summary": "Update a habitat",
+				"description": "Updates an existing habitat",
+				"operationId": "updateHabitat",
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/HabitatUpdate"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Habitat updated successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Habitat"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Invalid input",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"tags": ["habitats"],
+				"summary": "Delete a habitat",
+				"description": "Deletes a habitat by ID",
+				"operationId": "deleteHabitat",
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Habitat deleted successfully"
+					},
+					"404": {
+						"description": "Habitat not found"
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"Habitat": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					},
+					"climate": {
+						"type": "string"
+					},
+					"temperature": {
+						"type": "number"
+					}
+				}
+			},
+			"HabitatCreate": {
+				"type": "object",
+				"required": ["name", "climate", "temperature"],
+				"additionalProperties": false,
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"nullable": false
+					},
+					"climate": {
+						"type": "string",
+						"minLength": 1,
+						"nullable": false
+					},
+					"temperature": {
+						"type": "number",
+						"nullable": false
+					}
+				}
+			},
+			"HabitatUpdate": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"nullable": false
+					},
+					"climate": {
+						"type": "string",
+						"minLength": 1,
+						"nullable": false
+					},
+					"temperature": {
+						"type": "number",
+						"nullable": false
+					}
+				}
+			},
+			"ErrorResponse": {
+				"type": "object",
+				"properties": {
+					"message": {
+						"type": "string"
+					}
+				}
+			}
+		}
+	}
+}
+

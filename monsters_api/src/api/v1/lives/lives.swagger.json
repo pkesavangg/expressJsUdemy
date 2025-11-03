@@ -1,0 +1,207 @@
+{
+	"openapi": "3.0.0",
+	"info": {
+		"description": "This is a Lives API Documentation.",
+		"version": "1.0.0",
+		"title": "Monsters API - Lives",
+		"termsOfService": "http://swagger.io/terms/",
+		"contact": {
+			"email": "info@example.com"
+		},
+		"license": {
+			"name": "Apache 2.0",
+			"url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+		}
+	},
+	"servers": [
+		{
+			"url": "/v1/lives"
+		}
+	],
+	"tags": [
+		{
+			"name": "lives",
+			"description": "Operations about monster habitats"
+		}
+	],
+	"paths": {
+		"/": {
+			"get": {
+				"tags": ["lives"],
+				"summary": "Get all lives",
+				"description": "Retrieves a list of all monster-habitat relationships",
+				"operationId": "getAllLives",
+				"responses": {
+					"200": {
+						"description": "List of lives",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/Life"
+									}
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			},
+			"post": {
+				"tags": ["lives"],
+				"summary": "Create a new life",
+				"description": "Creates a new monster-habitat relationship",
+				"operationId": "createLife",
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LifeCreate"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Life created successfully",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Life"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Invalid input",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/conditions": {
+			"get": {
+				"tags": ["lives"],
+				"summary": "Get lives with habitat conditions",
+				"description": "Retrieves all monster-habitat relationships with habitat details",
+				"operationId": "getLivesWithConditions",
+				"responses": {
+					"200": {
+						"description": "List of lives with habitat conditions",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/LifeWithConditions"
+									}
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"Life": {
+				"type": "object",
+				"properties": {
+					"monster": {
+						"type": "string"
+					},
+					"habitat": {
+						"type": "string"
+					}
+				}
+			},
+			"LifeCreate": {
+				"type": "object",
+				"required": ["monster", "habitat"],
+				"additionalProperties": false,
+				"properties": {
+					"monster": {
+						"type": "string",
+						"minLength": 1,
+						"nullable": false
+					},
+					"habitat": {
+						"type": "string",
+						"minLength": 1,
+						"nullable": false
+					}
+				}
+			},
+			"LifeWithConditions": {
+				"type": "object",
+				"properties": {
+					"monster": {
+						"type": "string"
+					},
+					"habitat": {
+						"type": "string"
+					},
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					},
+					"climate": {
+						"type": "string"
+					},
+					"temperature": {
+						"type": "number"
+					}
+				}
+			},
+			"ErrorResponse": {
+				"type": "object",
+				"properties": {
+					"message": {
+						"type": "string"
+					}
+				}
+			}
+		}
+	}
+}
+

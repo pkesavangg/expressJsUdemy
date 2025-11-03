@@ -1,19 +1,27 @@
 {
   "name": "monsters_api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Monsters API with Swagger documentation",
+  "main": "src/index.js",
+  "appName": "Monsters API",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon index.js"
+    "start": "node src/index.js",
+    "start:dev": "node --watch src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
     "express": "^5.1.0",
-    "nodemon": "^3.1.10",
-    "pg": "^8.16.3"
+    "openapi-validator-middleware": "^3.2.6",
+    "pg-promise": "^11.9.1",
+    "recursive-readdir": "^2.2.3",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }

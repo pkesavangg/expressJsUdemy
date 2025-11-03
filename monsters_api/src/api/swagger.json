@@ -1,0 +1,45 @@
+{
+	"openapi": "3.0.0",
+	"info": {
+		"description": "This is a Monsters API Documentation.",
+		"version": "1.0.0",
+		"title": "Monsters API",
+		"termsOfService": "http://swagger.io/terms/",
+		"contact": {
+			"email": "info@example.com"
+		},
+		"license": {
+			"name": "Apache 2.0",
+			"url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+		}
+	},
+	"servers": [
+		{
+			"url": "/"
+		}
+	],
+	"tags": [],
+	"paths": {},
+	"components": {
+		"schemas": {
+			"ErrorResponse": {
+				"type": "object",
+				"properties": {
+					"message": {
+						"type": "string",
+						"example": "An unexpected error occurred."
+					}
+				},
+				"required": [
+					"message"
+				]
+			}
+		}
+	},
+	"externalDocs": {
+		"description": "Find out more about Swagger",
+		"url": "http://swagger.io"
+	}
+}
+
+
