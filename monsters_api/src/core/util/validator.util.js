@@ -10,9 +10,7 @@ const addPersonalityKeyword = (ajv) => {
     ajv.addKeyword('x-personality', {
         modifying: false,
         validate(schema, data) {
-            console.log(data,'data');
             if (typeof data === 'string') {
-                console.log(data,'data');
                 const allowedPersonalities = ['introvert', 'extrovert', 'thinker', 'feeler'];
                 return allowedPersonalities.includes(data.toLowerCase());
             }

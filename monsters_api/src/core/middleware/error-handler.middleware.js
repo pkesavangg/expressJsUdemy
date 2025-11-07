@@ -4,7 +4,6 @@ import { getErrors } from '../util/commonErrorUtil.js';
 import { RESPONSE_CODES } from '../enum/common.enum.js';
 
 export const errorResponseMiddleware = async function (err, req, res, next) {
-	console.log(err,'err errorResponseMiddleware');
 	if (err instanceof APIErrorResponse) {
 		if (err instanceof APINotFoundError) {
 			return res.status(err.statusCode).json({

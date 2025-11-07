@@ -12,7 +12,7 @@ class MonsterController extends BaseController {
         const swagger = loadJson(new URL('./monsters.swagger.json', import.meta.url));
         const requestValidator = validatorMiddleware(swagger);
         // Extract required fields from swagger schema for custom validation
-        this.router.post('/', requestValidator.validate, this.create);
+        this.router.post('/create', requestValidator.validate, this.create);
         this.router.get('/', this.getAll);
         this.router.get('/:id', requestValidator.validate, this.getById);
         // Use both custom validator (for required fields) and OpenAPI validator (for types/constraints)
