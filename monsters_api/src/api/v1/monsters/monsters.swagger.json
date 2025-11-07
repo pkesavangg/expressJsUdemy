@@ -57,6 +57,7 @@
 					}
 				}
 			},
+			
 			"post": {
 				"tags": ["monsters"],
 				"summary": "Create a new monster",
@@ -271,7 +272,8 @@
 					"personality": {
 						"type": "string",
 						"minLength": 1,
-						"nullable": false
+						"nullable": false,
+						"x-personality": true
 					}
 				}
 			},
@@ -286,7 +288,8 @@
 					"personality": {
 						"type": "string",
 						"minLength": 1,
-						"nullable": false
+						"nullable": false,
+						"x-personality": true
 					}
 				}
 			},

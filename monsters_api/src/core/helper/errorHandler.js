@@ -19,7 +19,8 @@ const errorMessages = {
     },
     'pattern': (key, params) => {
         return `Invalid format for '${key}'. It should match the pattern: ${params.pattern}.`;
-    }
+    },
+    'x-personality': (key) => `Invalid value for '${key}'. Allowed values are: introvert, extrovert, thinker, feeler.`
 };
 
 export function getErrorMessages(error, errorPath, errorKeyword) {

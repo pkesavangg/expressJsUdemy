@@ -1,0 +1,66 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Debug Monsters API",
+        "skipFiles": ["<node_internals>/**"],
+        "runtimeExecutable": "node",
+        "runtimeArgs": [],
+        "program": "${workspaceFolder}/monsters_api/src/index.js",
+        "cwd": "${workspaceFolder}/monsters_api",
+        "env": {
+          "NODE_ENV": "development"
+        },
+        "console": "integratedTerminal",
+        "outputCapture": "std"
+      },
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Debug Monsters API (Watch Mode)",
+        "skipFiles": ["<node_internals>/**"],
+        "runtimeExecutable": "node",
+        "runtimeArgs": ["--watch"],
+        "program": "${workspaceFolder}/monsters_api/src/index.js",
+        "cwd": "${workspaceFolder}/monsters_api",
+        "env": {
+          "NODE_ENV": "development"
+        },
+        "console": "integratedTerminal",
+        "outputCapture": "std"
+      },
+      {
+        "type": "node",
+        "request": "attach",
+        "name": "Attach to Monsters API",
+        "port": 9229,
+        "restart": true,
+        "skipFiles": ["<node_internals>/**"],
+        "localRoot": "${workspaceFolder}/monsters_api",
+        "remoteRoot": "${workspaceFolder}/monsters_api"
+      },
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Debug Current File",
+        "skipFiles": ["<node_internals>/**"],
+        "program": "${file}",
+        "console": "integratedTerminal"
+      },
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Debug Fortunes API",
+        "skipFiles": ["<node_internals>/**"],
+        "program": "${workspaceFolder}/fortunes_api/bin/www",
+        "cwd": "${workspaceFolder}/fortunes_api",
+        "env": {
+          "NODE_ENV": "development"
+        },
+        "console": "integratedTerminal",
+        "outputCapture": "std"
+      }
+    ]
+  }  

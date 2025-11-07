@@ -1,11 +1,34 @@
 import inputValidation from 'openapi-validator-middleware';
 
+/**
+ * AJV keyword to validate personality enum values
+ * usage: 
+ * "x-personality": true 
+ * in schema
+ */
+const addPersonalityKeyword = (ajv) => {
+    ajv.addKeyword('x-personality', {
+        modifying: false,
+        validate(schema, data) {
+            console.log(data,'data');
+            if (typeof data === 'string') {
+                console.log(data,'data');
+                const allowedPersonalities = ['introvert', 'extrovert', 'thinker', 'feeler'];
+                return allowedPersonalities.includes(data.toLowerCase());
+            }
+            return true;
+        },
+        errors: true
+    });
+};
+
 export function validatorMiddleware(swagger) {
     // Initialize the validator with the swagger schema
     // Note: getNewMiddleware should handle initialization, but we ensure it's set up correctly
     const middleware = inputValidation.getNewMiddleware(swagger, {
         firstError: false, // Return all errors, not just the first one
-        beautifyErrors: true // Make error messages more readable
+        beautifyErrors: true, // Make error messages more readable
+        keywords: [addPersonalityKeyword] // Add custom keywords
     });
     return middleware;
 }

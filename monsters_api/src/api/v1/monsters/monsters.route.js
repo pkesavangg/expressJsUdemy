@@ -11,17 +11,14 @@ class MonsterController extends BaseController {
     initRoutes() {
         const swagger = loadJson(new URL('./monsters.swagger.json', import.meta.url));
         const requestValidator = validatorMiddleware(swagger);
-        
+        console.log(swagger,'requestValidator');
         // Extract required fields from swagger schema for custom validation
-        const monsterCreateSchema = swagger.components.schemas.MonsterCreate;
-        const requiredFields = monsterCreateSchema.required || [];
-
+        this.router.post('/create', requestValidator.validate, this.create);
         this.router.get('/', this.getAll);
-        this.router.get('/:id', this.getById);
+        this.router.get('/:id', requestValidator.validate, this.getById);
         // Use both custom validator (for required fields) and OpenAPI validator (for types/constraints)
-        this.router.post('/', ...postRequestValidator(requiredFields), requestValidator.validate, this.create);
         this.router.put('/:id', requestValidator.validate, this.update);
-        this.router.delete('/:id', this.delete);
+        this.router.delete('/:id', requestValidator.validate, this.delete);
     }
 
     async getAll(req, res, next) {
